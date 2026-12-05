@@ -5,7 +5,9 @@ ENV SLM_HOSTNAME="your-slm-hostname" \
     VAULT_APP_ROLE_ROLE_ID="your-vault-app-role-role-id" \
     VAULT_APP_ROLE_SECRET_ID="your-vault-app-role-secret-id"
 
-ARG VAULT_VERSION=1.21.2
+# Set by build/docker-compose.yml from the FROM line of vault/Dockerfile
+ARG VAULT_VERSION
+RUN test -n "${VAULT_VERSION}"
 
 # Install APK packages
 RUN apk --no-cache add curl nano

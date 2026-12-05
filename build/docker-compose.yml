@@ -26,4 +26,8 @@ services:
 
   traefik:
     image: ${DOCKER_IMAGE_REGISTRY}/traefik:${TRAEFIK_VERSION}
-    build: ../traefik
+    build:
+      context: ../traefik
+      args:
+        # The Vault binary in the image has the version of the vault image of this repository.
+        VAULT_VERSION: ${VAULT_VERSION}
