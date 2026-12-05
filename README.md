@@ -36,3 +36,7 @@ docker compose build keycloak     # one image
 The images were part of [eclipse-slm/slm](https://github.com/eclipse-slm/slm) (`stack/src`) until the stack moved into
 this repository, with their history. The names changed with the move: `ghcr.io/eclipse-slm/<name>` became
 `ghcr.io/eclipse-slm/slm-stack/<name>` and `monitoring-prometheus` became `prometheus`.
+
+## License
+
+Apache License 2.0, see [LICENSE](LICENSE).
