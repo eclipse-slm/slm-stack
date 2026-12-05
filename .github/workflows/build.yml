@@ -10,8 +10,8 @@ on:
       - main
 
 # One image per matrix entry. Pull requests only build (to check the Dockerfile and the build context); the images are
-# pushed when the change lands on main or on a release branch. The tag of an image is the upstream version it is based on
-# (build/.env), so a rebuild of the same version replaces the tag.
+# pushed when the change lands on main or on a release branch. The tag of an image is the upstream version of the FROM line of
+# its Dockerfile (build/versions.sh), so a rebuild of the same version replaces the tag.
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -32,8 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Build the image
-        working-directory: build
-        run: docker compose build --no-cache ${{ matrix.image }}
+        run: build/build.sh build ${{ matrix.image }}
       - name: Login to GitHub Container Registry
         if: github.event_name == 'push'
         uses: docker/login-action@v4
@@ -43,11 +42,10 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Push the image
         if: github.event_name == 'push'
-        working-directory: build
         # ghcr.io sporadically answers "unknown blob" for layers that were just pushed, so the push is retried
         run: |
           for attempt in 1 2 3; do
-            docker compose push ${{ matrix.image }} && exit 0
+            build/build.sh push ${{ matrix.image }} && exit 0
             echo "Push failed (attempt $attempt of 3)" >&2
             sleep 10
           done

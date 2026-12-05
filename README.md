@@ -18,18 +18,32 @@ plus the configuration SLM needs (entrypoints, themes, Vault agent templates, ..
 ## Images and tags
 
 `ghcr.io/eclipse-slm/slm-stack/<image>:<tag>`, e.g. `ghcr.io/eclipse-slm/slm-stack/keycloak:26.8.2`. The tag is the
-version of the upstream component the image is based on. The versions are set in `build/.env`; the `FROM` line of the
-Dockerfile has to name the same version.
+version of the upstream component the image is based on. The only place that names it is the first `FROM` line of the
+Dockerfile (`build/versions.sh` reads the tag from there, a `FROM` without a fixed version fails the build), so the tag
+of a published image cannot differ from its content. To update a component, change that line.
+
+The Vault binary in the `traefik` image gets the version of the `vault` image through a build argument.
+
+The consumers pin these tags themselves (the Ansible collection `ansible-collection-slm` in `roles/env/defaults/main.yml`),
+so a new version is deployed after the pin there is changed, see [Using a new version](#using-a-new-version).
 
 Pull requests build the images without pushing them. A merge to `main` (or a push to a `release/*` branch) pushes them.
 
 ## Build locally
 
 ```
-cd build
-docker compose build              # all images
-docker compose build keycloak     # one image
+build/build.sh build              # all images
+build/build.sh build keycloak     # one image
+build/build.sh versions           # the tags that are derived from the Dockerfiles
 ```
+
+## Using a new version
+
+1. Change the `FROM` line of the Dockerfile and merge: the image is published with the new tag.
+2. Change the pin of the image in `roles/env/defaults/main.yml` of
+   [ansible-collection-slm](https://github.com/eclipse-slm/ansible-collection-slm). Its CI compares the pins with the
+   Dockerfiles of this repository and reports a difference.
+3. Test the installation with the new version on a VM before the collection is released.
 
 ## History
 
