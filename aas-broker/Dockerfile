@@ -1,4 +1,4 @@
-FROM eclipse-mosquitto:2.0.22
+FROM eclipse-mosquitto:2.0.23
 COPY mosquitto.conf /mosquitto/config/
 
 HEALTHCHECK --interval=5s --timeout=10s --start-period=1s --retries=3 \
