@@ -8,9 +8,13 @@ on:
   pull_request:
     branches:
       - main
+  schedule:
+    # weekly rebuild (Sunday 22:00 Berlin time): picks up updated base images and packages
+    - cron: '0 22 * * 0'
+      timezone: Europe/Berlin
 
 # One image per matrix entry. Pull requests only build (to check the Dockerfile and the build context); the images are
-# pushed when the change lands on main or on a release branch. The tag of an image is the upstream version of the FROM line of
+# pushed when the change lands on main or on a release branch, and by the weekly scheduled rebuild of main. The tag of an image is the upstream version of the FROM line of
 # its Dockerfile (build/versions.sh), so a rebuild of the same version replaces the tag.
 jobs:
   build:
@@ -34,14 +38,14 @@ jobs:
       - name: Build the image
         run: build/build.sh build ${{ matrix.image }}
       - name: Login to GitHub Container Registry
-        if: github.event_name == 'push'
+        if: github.event_name != 'pull_request'
         uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Push the image
-        if: github.event_name == 'push'
+        if: github.event_name != 'pull_request'
         # ghcr.io sporadically answers "unknown blob" for layers that were just pushed, so the push is retried
         run: |
           for attempt in 1 2 3; do
