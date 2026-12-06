@@ -9,8 +9,9 @@ on:
     branches:
       - main
   schedule:
-    # weekly rebuild (Sunday 22:00 Berlin time): picks up updated base images and packages
-    - cron: '0 22 * * 0'
+    # weekly rebuild (Sunday 21:00 Berlin time): picks up updated base images and packages. ansible-collection-slm sets
+    # its pins to the published versions at 21:45, before slm-installer and slm build at 22:00.
+    - cron: '0 21 * * 0'
       timezone: Europe/Berlin
 
 # One image per matrix entry. Pull requests only build (to check the Dockerfile and the build context); the images are
