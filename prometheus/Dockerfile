@@ -1,4 +1,4 @@
-FROM prom/prometheus:v2.43.0
+FROM prom/prometheus:v3.16.0
 
 ENV CONSUL_URL=http://consul:8500
 ENV CONSUL_TOKEN=0
