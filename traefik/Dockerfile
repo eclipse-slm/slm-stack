@@ -1,7 +1,8 @@
-FROM traefik:v3.3.4
+FROM traefik:v3.3.7
 MAINTAINER Matthias Schneider (matthias.schneider@ipa.fraunhofer.de)
 
 ENV SLM_HOSTNAME="your-slm-hostname" \
+    SLM_IP="" \
     VAULT_APP_ROLE_ROLE_ID="your-vault-app-role-role-id" \
     VAULT_APP_ROLE_SECRET_ID="your-vault-app-role-secret-id"
 
