@@ -16,6 +16,10 @@ services:
     image: ${DOCKER_IMAGE_REGISTRY}/keycloak:${KEYCLOAK_VERSION}
     build: ../keycloak
 
+  mariadb:
+    image: ${DOCKER_IMAGE_REGISTRY}/mariadb:${MARIADB_VERSION}
+    build: ../mariadb
+
   vault:
     image: ${DOCKER_IMAGE_REGISTRY}/vault:${VAULT_VERSION}
     build: ../vault

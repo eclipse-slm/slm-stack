@@ -10,6 +10,7 @@ updates:
       - "/aas-gui"
       - "/consul"
       - "/keycloak"
+      - "/mariadb"
       - "/prometheus"
       - "/traefik"
       - "/vault"
@@ -19,6 +20,10 @@ updates:
       time: "06:00"
       timezone: "Europe/Berlin"
     open-pull-requests-limit: 10
+    ignore:
+      # MariaDB stays on its LTS series (11.8); moving to the next LTS is a deliberate change of mariadb/Dockerfile
+      - dependency-name: "mariadb"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
     groups:
       minor-and-patch:
         applies-to: version-updates

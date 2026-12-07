@@ -11,6 +11,7 @@ plus the configuration SLM needs (entrypoints, themes, Vault agent templates, ..
 | `aas-gui` | `eclipsebasyx/aas-gui` | SLM logo and primary colour |
 | `consul` | `hashicorp/consul` | Entrypoint that adds the SLM root CA from Vault to the trust store |
 | `keycloak` | `quay.io/keycloak/keycloak` | Database and path defaults, the `fabos` login theme |
+| `mariadb` | `mariadb` | Nothing: pins the version of the SLM databases (LTS series 11.8, Dependabot proposes patch updates only) |
 | `prometheus` | `prom/prometheus` | Scrape configuration with Consul service discovery, startup script |
 | `traefik` | `traefik` | Vault agent that fetches the certificates, dynamic configuration |
 | `vault` | `hashicorp/vault` | Server configuration and the startup script that initialises and unseals Vault |
