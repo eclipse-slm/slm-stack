@@ -1,7 +1,5 @@
 FROM prom/prometheus:v3.16.0
 
-ENV CONSUL_URL=http://consul:8500
-ENV CONSUL_TOKEN=0
 
 COPY prometheus.yml /etc/prometheus/prometheus.yml
 COPY startup.sh /etc/startup
