@@ -1,6 +1,5 @@
 FROM prom/prometheus:v3.16.0
 
-ENV TARGETS_URL=http://monitoring-aas:9081/actuator/prometheus-targets
 
 COPY prometheus.yml /etc/prometheus/prometheus.yml
 COPY startup.sh /etc/startup
