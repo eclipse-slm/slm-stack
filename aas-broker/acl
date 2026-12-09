@@ -1,0 +1,18 @@
+# BaSyx aas-environment publishes the events of its repositories
+user aas-environment
+topic write aas-repository/#
+topic write sm-repository/#
+topic write cd-repository/#
+
+# The Resource Management publishes the events of the AID submodels it serves
+user resource-management
+topic write sm-repository/resource-management/#
+
+user notification-service
+topic read #
+
+user prometheus-aas
+topic read sm-repository/+/submodels/#
+
+user healthcheck
+topic read healthcheck
