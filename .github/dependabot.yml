@@ -2,6 +2,9 @@
 # (group minor-and-patch, security updates: security-minor-and-patch), which .github/workflows/dependabot-auto-merge.yml
 # merges once all checks have passed. Major updates come as one pull request per dependency and are left for review.
 # Updates run on Saturday, so the merged changes are part of the weekly scheduled build on Sunday (21:00, see build.yml).
+# Merging a reviewed major pull request is the only gate for a major: on the following Sunday ansible-collection-slm
+# (.github/workflows/stack-versions.yml, 21:45) moves its pins on main to the new version, so every installation from
+# main gets the new major; staging is installed with it in the same night (22:00 builds) and is the only test before.
 version: 2
 updates:
   - package-ecosystem: "docker"
