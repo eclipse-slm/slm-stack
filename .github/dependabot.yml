@@ -14,9 +14,9 @@ updates:
       - "/consul"
       - "/keycloak"
       - "/mariadb"
+      - "/openbao"
       - "/prometheus"
       - "/traefik"
-      - "/vault"
     schedule:
       interval: "weekly"
       day: "saturday"

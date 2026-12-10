@@ -20,9 +20,9 @@ services:
     image: ${DOCKER_IMAGE_REGISTRY}/mariadb:${MARIADB_VERSION}
     build: ../mariadb
 
-  vault:
-    image: ${DOCKER_IMAGE_REGISTRY}/vault:${VAULT_VERSION}
-    build: ../vault
+  openbao:
+    image: ${DOCKER_IMAGE_REGISTRY}/openbao:${OPENBAO_VERSION}
+    build: ../openbao
 
   prometheus:
     image: ${DOCKER_IMAGE_REGISTRY}/prometheus:${PROMETHEUS_VERSION}
@@ -32,6 +32,6 @@ services:
     image: ${DOCKER_IMAGE_REGISTRY}/traefik:${TRAEFIK_VERSION}
     build:
       context: ../traefik
-      args:
-        # The Vault binary in the image has the version of the vault image of this repository.
-        VAULT_VERSION: ${VAULT_VERSION}
+      additional_contexts:
+        # The OpenBao agent in the image has the version of the openbao image of this repository.
+        openbao: docker-image://openbao/openbao:${OPENBAO_VERSION}
