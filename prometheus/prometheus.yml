@@ -8,9 +8,28 @@ scrape_configs:
     static_configs:
       - targets: ['localhost:9090']
 
-  # Targets of the resources, discovered by prometheus-aas from their Asset Interfaces Description (AID)
+  # Targets of the resources, discovered by prometheus-aas from their Asset Interfaces Description (AID).
+  # Sized for many resources: scraped every 60 s, and of node_exporter only the metrics that are queried are kept.
   - job_name: slm
+    scrape_interval: 60s
     http_sd_configs:
       - url: %%TARGETS_URL%%
         refresh_interval: 60s
     fallback_scrape_protocol: PrometheusText0.0.4
+    metric_relabel_configs:
+      # Keep list of node_exporter metrics (500-1,000 series per host otherwise). Queried by prometheus-aas
+      # (PlatformResources submodel); no Grafana dashboard and no slm-e component queries node_exporter metrics.
+      # Extend the regex when a consumer needs more. Metrics of other services are not touched.
+      - source_labels: [ __name__ ]
+        regex: node_(os_info|uname_info|memory_MemTotal_bytes|memory_MemAvailable_bytes|cpu_seconds_total)
+        target_label: __tmp_keep
+        replacement: "true"
+      - source_labels: [ slm_service, __tmp_keep ]
+        regex: node_exporter;
+        action: drop
+      # Of the CPU times only idle is queried (one series per core instead of eight)
+      - source_labels: [ __name__, mode ]
+        regex: node_cpu_seconds_total;(?:user|system|iowait|irq|softirq|steal|nice|guest|guest_nice)
+        action: drop
+      - regex: __tmp_keep
+        action: labeldrop
