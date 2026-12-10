@@ -32,9 +32,9 @@ jobs:
           - consul
           - keycloak
           - mariadb
+          - openbao
           - prometheus
           - traefik
-          - vault
     steps:
       - uses: actions/checkout@v7
       - name: Build the image

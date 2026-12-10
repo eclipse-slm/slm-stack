@@ -1,7 +1,7 @@
 # SLM stack
 
 Container images of the third-party components that the Eclipse SLM stack is built on. Each image is an upstream image
-plus the configuration SLM needs (entrypoints, themes, Vault agent templates, ...). The images are deployed by the
+plus the configuration SLM needs (entrypoints, themes, OpenBao agent templates, ...). The images are deployed by the
 [ansible-collection-slm](https://github.com/eclipse-slm/ansible-collection-slm) through the
 [slm-installer](https://github.com/eclipse-slm/slm-installer).
 
@@ -9,12 +9,12 @@ plus the configuration SLM needs (entrypoints, themes, Vault agent templates, ..
 |---|---|---|
 | `aas-broker` | `eclipse-mosquitto` | Mosquitto configuration of the AAS broker |
 | `aas-gui` | `eclipsebasyx/aas-gui` | SLM logo and primary colour |
-| `consul` | `hashicorp/consul` | Entrypoint that adds the SLM root CA from Vault to the trust store |
+| `consul` | `hashicorp/consul` | Entrypoint that adds the SLM root CA from OpenBao to the trust store |
 | `keycloak` | `quay.io/keycloak/keycloak` | Database and path defaults, the `fabos` login theme |
 | `mariadb` | `mariadb` | Nothing: pins the version of the SLM databases (LTS series 11.8, Dependabot proposes patch updates only) |
+| `openbao` | `openbao/openbao` | Server configuration and the startup script that initialises and unseals OpenBao (the open-source fork of Vault, MPL 2.0; the services use it through its Vault-compatible API) |
 | `prometheus` | `prom/prometheus` | Scrape configuration (HTTP service discovery of prometheus-aas, 60 s and a keep list for the resources), startup script |
-| `traefik` | `traefik` | Vault agent that fetches the certificates, dynamic configuration |
-| `vault` | `hashicorp/vault` | Server configuration and the startup script that initialises and unseals Vault |
+| `traefik` | `traefik` | OpenBao agent that fetches the certificates, dynamic configuration |
 
 ## Images and tags
 
@@ -23,7 +23,8 @@ version of the upstream component the image is based on. The only place that nam
 Dockerfile (`build/versions.sh` reads the tag from there, a `FROM` without a fixed version fails the build), so the tag
 of a published image cannot differ from its content. To update a component, change that line.
 
-The Vault binary in the `traefik` image gets the version of the `vault` image through a build argument.
+The OpenBao agent in the `traefik` image is copied from the upstream image with the version of the `openbao` image
+(build context `openbao` in `build/docker-compose.yml`).
 
 The consumers pin these tags themselves (the Ansible collection `ansible-collection-slm` in `roles/env/defaults/main.yml`),
 so a new version is deployed after the pin there is changed, see [Using a new version](#using-a-new-version).
