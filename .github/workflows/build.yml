@@ -28,12 +28,23 @@ jobs:
       matrix:
         image:
           - aas-broker
+          - aas-discovery
+          - aas-environment
           - aas-gui
+          - aas-registry-log-mongodb
+          - asset-link-registry
           - consul
+          - consul-esm
+          - docker-socket-proxy
           - keycloak
           - mariadb
+          - mongo
+          - oauth2-proxy
           - openbao
           - prometheus
+          - rabbitmq
+          - silo
+          - submodel-registry-log-mongodb
           - traefik
     steps:
       - uses: actions/checkout@v7
