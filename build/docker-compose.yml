@@ -4,13 +4,37 @@ services:
     image: ${DOCKER_IMAGE_REGISTRY}/aas-broker:${AAS_BROKER_VERSION}
     build: ../aas-broker
 
+  aas-discovery:
+    image: ${DOCKER_IMAGE_REGISTRY}/aas-discovery:${AAS_DISCOVERY_VERSION}
+    build: ../aas-discovery
+
+  aas-environment:
+    image: ${DOCKER_IMAGE_REGISTRY}/aas-environment:${AAS_ENVIRONMENT_VERSION}
+    build: ../aas-environment
+
   aas-gui:
     image: ${DOCKER_IMAGE_REGISTRY}/aas-gui:${AAS_GUI_VERSION}
     build: ../aas-gui
 
+  aas-registry-log-mongodb:
+    image: ${DOCKER_IMAGE_REGISTRY}/aas-registry-log-mongodb:${AAS_REGISTRY_LOG_MONGODB_VERSION}
+    build: ../aas-registry-log-mongodb
+
+  asset-link-registry:
+    image: ${DOCKER_IMAGE_REGISTRY}/asset-link-registry:${ASSET_LINK_REGISTRY_VERSION}
+    build: ../asset-link-registry
+
   consul:
     image: ${DOCKER_IMAGE_REGISTRY}/consul:${CONSUL_VERSION}
     build: ../consul
+
+  consul-esm:
+    image: ${DOCKER_IMAGE_REGISTRY}/consul-esm:${CONSUL_ESM_VERSION}
+    build: ../consul-esm
+
+  docker-socket-proxy:
+    image: ${DOCKER_IMAGE_REGISTRY}/docker-socket-proxy:${DOCKER_SOCKET_PROXY_VERSION}
+    build: ../docker-socket-proxy
 
   keycloak:
     image: ${DOCKER_IMAGE_REGISTRY}/keycloak:${KEYCLOAK_VERSION}
@@ -20,6 +44,14 @@ services:
     image: ${DOCKER_IMAGE_REGISTRY}/mariadb:${MARIADB_VERSION}
     build: ../mariadb
 
+  mongo:
+    image: ${DOCKER_IMAGE_REGISTRY}/mongo:${MONGO_VERSION}
+    build: ../mongo
+
+  oauth2-proxy:
+    image: ${DOCKER_IMAGE_REGISTRY}/oauth2-proxy:${OAUTH2_PROXY_VERSION}
+    build: ../oauth2-proxy
+
   openbao:
     image: ${DOCKER_IMAGE_REGISTRY}/openbao:${OPENBAO_VERSION}
     build: ../openbao
@@ -27,6 +59,18 @@ services:
   prometheus:
     image: ${DOCKER_IMAGE_REGISTRY}/prometheus:${PROMETHEUS_VERSION}
     build: ../prometheus
+
+  rabbitmq:
+    image: ${DOCKER_IMAGE_REGISTRY}/rabbitmq:${RABBITMQ_VERSION}
+    build: ../rabbitmq
+
+  silo:
+    image: ${DOCKER_IMAGE_REGISTRY}/silo:${SILO_VERSION}
+    build: ../silo
+
+  submodel-registry-log-mongodb:
+    image: ${DOCKER_IMAGE_REGISTRY}/submodel-registry-log-mongodb:${SUBMODEL_REGISTRY_LOG_MONGODB_VERSION}
+    build: ../submodel-registry-log-mongodb
 
   traefik:
     image: ${DOCKER_IMAGE_REGISTRY}/traefik:${TRAEFIK_VERSION}

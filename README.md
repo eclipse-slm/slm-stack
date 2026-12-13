@@ -1,19 +1,33 @@
 # SLM stack
 
 Container images of the third-party components that the Eclipse SLM stack is built on. Each image is an upstream image
-plus the configuration SLM needs (entrypoints, themes, OpenBao agent templates, ...). The images are deployed by the
+plus the configuration SLM needs (entrypoints, themes, OpenBao agent templates, ...), or the plain upstream image when SLM
+adds nothing. Every third-party image the stack deploys belongs here, also the plain ones: Dependabot can only follow the
+`FROM` lines of Dockerfiles, not image references in the Ansible collection, so an image pinned only there would never be
+updated. The images are deployed by the
 [ansible-collection-slm](https://github.com/eclipse-slm/ansible-collection-slm) through the
 [slm-installer](https://github.com/eclipse-slm/slm-installer).
 
 | Image | Based on | What SLM adds |
 |---|---|---|
 | `aas-broker` | `eclipse-mosquitto` | Mosquitto configuration of the AAS broker |
+| `aas-discovery` | `eclipsebasyx/aas-discovery` | Nothing: pins the version |
+| `aas-environment` | `eclipsebasyx/aas-environment` | Nothing: pins the version |
 | `aas-gui` | `eclipsebasyx/aas-gui` | SLM logo and primary colour |
+| `aas-registry-log-mongodb` | `eclipsebasyx/aas-registry-log-mongodb` | Nothing: pins the version |
+| `asset-link-registry` | `ghcr.io/industrial-asset-hub/asset-link-sdk/registry` | Nothing: pins the version |
 | `consul` | `hashicorp/consul` | Entrypoint that adds the SLM root CA from OpenBao to the trust store |
+| `consul-esm` | `hashicorp/consul-esm` | Nothing: pins the version |
+| `docker-socket-proxy` | `tecnativa/docker-socket-proxy` | Nothing: pins the version |
 | `keycloak` | `quay.io/keycloak/keycloak` | Database and path defaults, the `fabos` login theme |
 | `mariadb` | `mariadb` | Nothing: pins the version of the SLM databases (LTS series 11.8, Dependabot proposes patch updates only) |
+| `mongo` | `mongo` | Nothing: pins the version |
+| `oauth2-proxy` | `quay.io/oauth2-proxy/oauth2-proxy` | Nothing: pins the version |
 | `openbao` | `openbao/openbao` | Server configuration and the startup script that initialises and unseals OpenBao (the open-source fork of Vault, MPL 2.0; the services use it through its Vault-compatible API) |
 | `prometheus` | `prom/prometheus` | Scrape configuration (HTTP service discovery of prometheus-aas, 60 s and a keep list for the resources), startup script |
+| `rabbitmq` | `rabbitmq` | Nothing: pins the version |
+| `silo` | `pgsty/silo` | Nothing: pins the version |
+| `submodel-registry-log-mongodb` | `eclipsebasyx/submodel-registry-log-mongodb` | Nothing: pins the version |
 | `traefik` | `traefik` | OpenBao agent that fetches the certificates, dynamic configuration |
 
 ## Images and tags
