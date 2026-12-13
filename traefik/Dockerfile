@@ -1,4 +1,4 @@
-FROM traefik:v3.8.0
+FROM traefik:v3.8.1
 MAINTAINER Matthias Schneider (matthias.schneider@ipa.fraunhofer.de)
 
 ENV SLM_HOSTNAME="your-slm-hostname" \
