@@ -1,4 +1,5 @@
-FROM eclipse-mosquitto:2.0.23
+# Mosquitto 2.1 is published only as -alpine (eclipse-mosquitto:2.1.x-alpine); Dependabot follows the tag suffix, so it stays on this line.
+FROM eclipse-mosquitto:2.1.4-alpine
 COPY mosquitto.conf acl /mosquitto/config/
 COPY entrypoint.sh /entrypoint-slm.sh
 RUN chmod +x /entrypoint-slm.sh
