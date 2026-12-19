@@ -1,4 +1,4 @@
-FROM eclipsebasyx/aas-gui:v2-261209
+FROM eclipsebasyx/aas-gui:v2-261215
 
 ENV PRIMARY_COLOR=00A0E3
 
