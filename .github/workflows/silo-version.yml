@@ -1,0 +1,58 @@
+# Dependabot does not recognise the tags of pgsty/silo (RELEASE.<timestamp>Z) as versions and never proposes a newer one
+# for silo/Dockerfile, so this workflow does it: every Saturday (after the Dependabot run at 06:00) it looks up the newest
+# release tag on Docker Hub and, if silo/Dockerfile names an older one, opens a pull request that sets it, assigned to
+# the maintainer. The pull request is not merged automatically: SILO is the object storage of every installation and a
+# bump should be looked at. Merged on Saturday, it is part of the weekly build on Sunday, after which
+# ansible-collection-slm follows (stack-versions.yml) and slm-installer follows the Dockerfile (silo-version.yml there).
+# Other pins of SILO (installer image, role, tests) are not touched here; see the pull request text.
+name: SILO version
+
+on:
+  schedule:
+    - cron: '30 7 * * 6'
+      timezone: Europe/Berlin
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ASSIGNEE: ma-sch
+    steps:
+      - uses: actions/checkout@v7
+      - name: Look up the newest release
+        id: version
+        run: |
+          latest=$(build/latest-silo-tag.sh)
+          current=$(grep -m1 -oE 'RELEASE\.[0-9T-]+Z' silo/Dockerfile)
+          echo "current=$current latest=$latest"
+          echo "latest=$latest" >> "$GITHUB_OUTPUT"
+          # the tags sort chronologically; only ever move forward
+          if [[ "$latest" > "$current" ]]; then echo "update=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Open a pull request
+        if: steps.version.outputs.update == 'true'
+        env:
+          LATEST: ${{ steps.version.outputs.latest }}
+        run: |
+          branch="silo-version/${LATEST}"
+          if [[ -n "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ]]; then
+            echo "A pull request for $LATEST is already open"; exit 0
+          fi
+          sed -i -E "s/RELEASE\.[0-9T-]+Z/${LATEST}/" silo/Dockerfile
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git commit -am "silo: ${LATEST}"
+          git push origin "$branch"
+          url=$(gh pr create --base main --head "$branch" --title "silo: ${LATEST}" --body "Sets pgsty/silo to \`${LATEST}\` (found on Docker Hub; Dependabot does not recognise this tag format).
+
+          The checks of the Build workflow do not run for a pull request opened with the workflow token: close and reopen it to start them.
+
+          Other places that name the SILO version are not covered by this pull request: ansible-collection-slm and slm-installer follow slm-stack/silo automatically after the Sunday build; the molecule scenario and \`mc_version\` of slm-ansible-role-minio-client and the test compose of slm-common (common.minio) are changed by hand.")
+          number="${url##*/}"
+          gh api "repos/${GITHUB_REPOSITORY}/issues/${number}/assignees" -f "assignees[]=${ASSIGNEE}"
