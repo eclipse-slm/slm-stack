@@ -1,6 +1,627 @@
-#kc-header-wrapper {
-  color: transparent;
+/*
+ * FabOS login theme.
+ *
+ * Only styles and images: the pages themselves come unchanged from the parent themes "keycloak" and "base", so new
+ * Keycloak versions bring their own templates and texts. Sizes are in px because PatternFly 3 and 4, both loaded by
+ * the parent, assume different root font sizes.
+ */
+
+/* Font: Geist (SIL Open Font License 1.1, see ../fonts/OFL.txt) */
+@font-face {
+  font-family: Geist; font-weight: 100 900; font-display: swap;
+  src: url("../fonts/geist-cyrillic-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
 }
-#kc-header-wrapper * {
-  color: transparent;
+@font-face {
+  font-family: Geist; font-weight: 100 900; font-display: swap;
+  src: url("../fonts/geist-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: Geist; font-weight: 100 900; font-display: swap;
+  src: url("../fonts/geist-vietnamese-wght-normal.woff2") format("woff2");
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301,
+    U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: Geist; font-weight: 100 900; font-display: swap;
+  src: url("../fonts/geist-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: Geist; font-weight: 100 900; font-display: swap;
+  src: url("../fonts/geist-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Colours */
+:root {
+  color-scheme: light dark;
+  --slm-page: #fff;
+  --slm-card: #fff;
+  --slm-soft: #f4f8fa;
+  --slm-line: #dce7ec;
+  --slm-control: #7f949f;
+  --slm-ink: #17262f;
+  --slm-muted: #526570;
+  --slm-head: #004263;
+  --slm-primary: #004263;
+  --slm-primary-hover: #0a5a83;
+  --slm-on-primary: #fff;
+  --slm-link: #0a6fb3;
+  --slm-accent: #00a0e3;
+  --slm-ok: #15703a;
+  --slm-ok-soft: #e4f5ea;
+  --slm-warn: #8f5200;
+  --slm-warn-soft: #fdf0dc;
+  --slm-error: #b42318;
+  --slm-error-soft: #fdeae7;
+  --slm-info-soft: #daf2fd;
+  --slm-logo: url("../img/logo.png");
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --slm-page: #0c161d;
+    --slm-card: #13222c;
+    --slm-soft: #182a35;
+    --slm-line: #263b48;
+    --slm-control: #6b828f;
+    --slm-ink: #e6eff4;
+    --slm-muted: #9db1bd;
+    --slm-head: #e6f5fc;
+    --slm-primary: #00a0e3;
+    --slm-primary-hover: #33b5ea;
+    --slm-on-primary: #04202e;
+    --slm-link: #5cc4f0;
+    --slm-ok: #6fd394;
+    --slm-ok-soft: #15352a;
+    --slm-warn: #f3b765;
+    --slm-warn-soft: #3b2c17;
+    --slm-error: #ff9d90;
+    --slm-error-soft: #431f1d;
+    --slm-info-soft: #143b50;
+    --slm-logo: url("../img/logo-white.png");
+  }
+}
+
+/* PatternFly 4 components of the parent take their colours from these variables */
+:root {
+  --pf-global--FontFamily--sans-serif: Geist, system-ui, sans-serif;
+  --pf-global--FontFamily--heading--sans-serif: Geist, system-ui, sans-serif;
+  --pf-global--Color--100: var(--slm-ink);
+  --pf-global--Color--200: var(--slm-muted);
+  --pf-global--Color--300: var(--slm-ink);
+  --pf-global--BackgroundColor--100: var(--slm-card);
+  --pf-global--BackgroundColor--200: var(--slm-soft);
+  --pf-global--BorderColor--100: var(--slm-line);
+  --pf-global--BorderColor--200: var(--slm-line);
+  --pf-global--BorderColor--300: var(--slm-line);
+  --pf-global--primary-color--100: var(--slm-link);
+  --pf-global--primary-color--200: var(--slm-link);
+  --pf-global--link--Color: var(--slm-link);
+  --pf-global--link--Color--hover: var(--slm-link);
+  --pf-global--danger-color--100: var(--slm-error);
+  --pf-global--danger-color--200: var(--slm-error);
+  --pf-global--palette--black-200: var(--slm-line);
+  --pf-global--palette--black-600: var(--slm-muted);
+}
+
+/* Page: picture on the inline start half, form on the other */
+html.login-pf {
+  height: 100%;
+  background: var(--slm-page);
+}
+.login-pf body {
+  height: auto;
+  min-height: 100%;
+  background: var(--slm-page);
+  color: var(--slm-ink);
+  font: 15px/1.5 Geist, system-ui, sans-serif;
+}
+.login-pf body::before {
+  content: "";
+  position: fixed;
+  inset-block: 0;
+  inset-inline: 0 50%;
+  background: #002c42 url("../img/factory.svg") center / cover no-repeat;
+}
+/* Browsers do not pass the reduced motion setting on to images, hence a second file */
+@media (prefers-reduced-motion: reduce) {
+  .login-pf body::before {
+    background-image: url("../img/factory-still.svg");
+  }
+}
+.login-pf-page {
+  box-sizing: border-box;
+  min-height: 100vh;
+  margin-inline-start: 50%;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.login-pf-page::before,
+.login-pf-page::after {
+  content: "";
+  flex: 1;
+}
+.login-pf-page .login-pf-page-header,
+.login-pf-page .card-pf {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 360px;
+  margin: 0;
+}
+/* Pages with more content than a few fields */
+[data-page-id="login-login-config-totp"] .login-pf-page > div,
+[data-page-id="login-login-recovery-authn-code-config"] .login-pf-page > div,
+[data-page-id="login-login-update-profile"] .login-pf-page > div,
+[data-page-id="login-register"] .login-pf-page > div,
+[data-page-id="login-terms"] .login-pf-page > div {
+  max-width: 440px;
+}
+
+/* Logo: the name of the realm stays in the document for screen readers */
+.login-pf-page #kc-header {
+  padding: 0;
+  overflow: hidden;
+}
+#kc-header-wrapper {
+  height: 28px;
+  padding: 0;
+  overflow: hidden;
+  background: var(--slm-logo) left center / auto 28px no-repeat;
+  text-indent: 100%;
+  white-space: nowrap;
+}
+[dir="rtl"] #kc-header-wrapper {
+  background-position-x: right;
+}
+
+/* Form area without the card of the parent */
+.login-pf-page .card-pf {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.login-pf-page .login-pf-header {
+  margin: 16px 0 0;
+}
+.login-pf-page h1#kc-page-title {
+  margin: 0;
+  color: var(--slm-head);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  text-align: start;
+  overflow-wrap: break-word;
+}
+.login-pf-page h2,
+.login-pf-page h3 {
+  color: var(--slm-head);
+  font-size: 16px;
+  font-weight: 600;
+}
+#kc-content-wrapper {
+  margin-top: 20px;
+}
+#kc-form-wrapper {
+  margin-top: 0;
+}
+.login-pf-page [class*="col-"] {
+  float: none;
+  width: auto;
+  padding: 0;
+}
+.login-pf-page .form-group,
+.login-pf-page .form-horizontal .form-group {
+  margin: 0 0 16px;
+  text-align: start;
+}
+.login-pf-page .card-pf .pf-c-alert p,
+.login-pf-page .card-pf p,
+.login-pf-page .card-pf li {
+  color: inherit;
+  font-size: 15px;
+}
+.login-pf-page p.instruction {
+  margin: 0 0 12px;
+}
+.login-pf-page a {
+  color: var(--slm-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.login-pf-page a:hover {
+  color: var(--slm-link);
+  text-decoration-thickness: 2px;
+}
+.login-pf-page :focus-visible {
+  outline: 2px solid var(--slm-accent);
+  outline-offset: 2px;
+}
+.login-pf-page hr {
+  border-color: var(--slm-line);
+}
+
+/* Fields */
+.login-pf-page label,
+.login-pf-page .pf-c-form__label {
+  margin: 0 0 5px;
+  color: var(--slm-ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+.login-pf-page .pf-c-form-control,
+.login-pf-page textarea.form-control {
+  height: auto;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--slm-control);
+  border-radius: 8px;
+  background-color: var(--slm-card);
+  box-shadow: none;
+  color: var(--slm-ink);
+  font: inherit;
+  font-size: 16px;
+}
+.login-pf-page .pf-c-form-control[readonly] {
+  background-color: var(--slm-soft);
+  color: var(--slm-muted);
+}
+.login-pf-page .pf-c-form-control[aria-invalid="true"] {
+  border-color: var(--slm-error);
+  background-image: none;
+}
+.login-pf-page .pf-c-form-control:-webkit-autofill {
+  -webkit-text-fill-color: var(--slm-ink);
+  box-shadow: 0 0 0 40px var(--slm-card) inset;
+}
+.login-pf-page .pf-c-input-group {
+  position: relative;
+  isolation: isolate;
+  background: none;
+}
+.login-pf-page .pf-c-input-group .pf-c-form-control {
+  padding-inline-end: 48px;
+}
+.login-pf-page .pf-c-input-group .pf-c-button.pf-m-control {
+  position: absolute;
+  z-index: 201; /* PatternFly raises the focused field to 200 */
+  inset-block: 1px;
+  inset-inline-end: 1px;
+  width: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--slm-muted);
+  font-size: 16px;
+}
+.login-pf-page .pf-c-input-group .pf-c-button.pf-m-control::after {
+  display: none;
+}
+.login-pf-page .pf-c-input-group .pf-c-button.pf-m-control:hover {
+  color: var(--slm-ink);
+}
+.login-pf-page .pf-c-form__helper-text {
+  margin-top: 5px;
+  color: var(--slm-muted);
+  font-size: 13px;
+}
+.login-pf-page .pf-c-form__helper-text.pf-m-error {
+  display: block;
+  color: var(--slm-error);
+  font-size: 14px;
+}
+.login-pf-page .required {
+  color: var(--slm-error);
+}
+.login-pf-page .subtitle {
+  margin: 0 0 4px;
+  color: var(--slm-muted);
+  font-size: 13px;
+  text-align: start;
+}
+.login-pf-page .login-pf-settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+.login-pf-page .login-pf-settings > #kc-form-buttons {
+  flex: 1 1 100%;
+  margin-top: 8px;
+}
+.login-pf-page .login-pf-settings > #kc-form-buttons > * {
+  flex: 1;
+}
+.login-pf-page .login-pf-settings a {
+  font-size: 14px;
+}
+.login-pf-page .checkbox {
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+.login-pf-page #kc-form-options .checkbox label {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 24px;
+  margin: 0;
+  padding: 0;
+  color: var(--slm-ink);
+  font-size: 14px;
+  font-weight: 400;
+}
+.login-pf-page input[type="checkbox"],
+.login-pf-page input[type="radio"] {
+  accent-color: var(--slm-link);
+}
+.login-pf-page #kc-form-options .checkbox input {
+  position: static;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+
+/* Buttons */
+.login-pf-page .pf-c-button.btn-lg {
+  min-height: 42px;
+  padding: 8px 16px;
+  border: 1px solid var(--slm-control);
+  border-radius: 8px;
+  background: var(--slm-card);
+  color: var(--slm-ink);
+  font: inherit;
+  font-weight: 500;
+  text-align: center;
+}
+.login-pf-page .pf-c-button.btn-lg::after {
+  display: none;
+}
+.login-pf-page .pf-c-button.btn-lg:hover {
+  background: var(--slm-soft);
+}
+.login-pf-page .pf-c-button.pf-m-primary {
+  border-color: var(--slm-primary);
+  background: var(--slm-primary);
+  box-shadow: inset 0 1px 0 #ffffff33;
+  color: var(--slm-on-primary);
+}
+.login-pf-page .pf-c-button.pf-m-primary:hover {
+  border-color: var(--slm-primary-hover);
+  background: var(--slm-primary-hover);
+}
+.login-pf-page .pf-c-button:disabled {
+  opacity: .6;
+}
+.login-pf-page #kc-form-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 0;
+}
+.login-pf-page #kc-form-buttons .pf-m-block {
+  flex: 1 1 100%;
+}
+
+/* Messages */
+.login-pf-page .pf-c-alert {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--slm-info-soft);
+  box-shadow: none;
+  color: var(--slm-head);
+}
+.login-pf-page .pf-c-alert::before {
+  display: none;
+}
+.login-pf-page .pf-c-alert.pf-m-success {
+  background: var(--slm-ok-soft);
+  color: var(--slm-ok);
+}
+.login-pf-page .pf-c-alert.pf-m-warning {
+  background: var(--slm-warn-soft);
+  color: var(--slm-warn);
+}
+.login-pf-page .pf-c-alert.pf-m-danger {
+  background: var(--slm-error-soft);
+  color: var(--slm-error);
+}
+.login-pf-page .pf-c-alert__icon {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font-size: 16px;
+  line-height: 21px;
+}
+.login-pf-page .pf-c-alert__title {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+}
+
+.login-pf-page .kc-recovery-codes-warning {
+  flex-wrap: wrap;
+}
+.login-pf-page .kc-recovery-codes-warning .pf-c-alert__title {
+  flex: 1;
+}
+.login-pf-page .kc-recovery-codes-warning .pf-c-alert__description {
+  flex: 1 1 100%;
+  padding: 0;
+}
+
+/* Language */
+.login-pf-page #kc-locale {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  right: 24px;
+  width: auto;
+}
+[dir="rtl"] .login-pf-page #kc-locale {
+  right: auto;
+  left: 24px;
+}
+.login-pf-page #kc-locale-dropdown button {
+  min-height: 32px;
+  color: var(--slm-muted);
+  font-size: 14px;
+}
+.login-pf-page #kc-locale ul {
+  top: 32px;
+  max-height: 60vh;
+  margin: 0;
+  overflow-y: auto;
+  border: 1px solid var(--slm-line);
+  border-radius: 8px;
+  background: var(--slm-card);
+}
+.login-pf-page #kc-locale-dropdown a {
+  padding: 8px 14px;
+  color: var(--slm-ink);
+  font-size: 14px;
+  text-align: start;
+  text-decoration: none;
+}
+.login-pf-page #kc-locale-dropdown a:hover,
+.login-pf-page #kc-locale-dropdown a:focus {
+  background: var(--slm-soft);
+}
+
+/* User name of a login that is already under way */
+.login-pf-page #kc-username {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 0;
+  text-align: start;
+}
+.login-pf-page #kc-attempted-username {
+  margin: 0;
+  padding: 0;
+  color: var(--slm-head);
+  font-size: 22px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Registration link, identity providers */
+.login-pf-page #kc-info {
+  margin: 20px 0 0;
+}
+.login-pf-page #kc-info-wrapper {
+  padding: 16px 0 0;
+  border-top: 1px solid var(--slm-line);
+  background: none;
+  color: var(--slm-muted);
+  font-size: 14px;
+  text-align: start;
+}
+.login-pf-page .kc-social-section h2 {
+  margin: 12px 0;
+  color: var(--slm-muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+.login-pf-page .kc-social-links {
+  margin: 0;
+  padding: 0;
+}
+.login-pf-page .kc-social-item.pf-c-button {
+  min-height: 42px;
+  margin: 0 0 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--slm-control);
+  border-radius: 8px;
+  background: var(--slm-card);
+  color: var(--slm-ink);
+  font-size: 15px;
+  text-decoration: none;
+}
+.login-pf-page .kc-social-item.pf-c-button::after {
+  display: none;
+}
+.login-pf-page .kc-social-item.pf-c-button:hover {
+  background: var(--slm-soft);
+}
+
+/* Choice of the login method, one-time password, recovery codes */
+.login-pf-page .select-auth-box-parent:hover {
+  background: var(--slm-soft);
+}
+.login-pf-page .select-auth-box-icon {
+  margin-inline: 12px 16px;
+}
+.login-pf-page .select-auth-box-arrow {
+  margin-inline-end: 12px;
+}
+.login-pf-page #kc-totp-secret-qr-code {
+  box-sizing: content-box;
+  padding: 10px;
+  border-radius: 8px;
+  background: #fff;
+}
+.login-pf-page #kc-totp-secret-key {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--slm-soft);
+  color: var(--slm-ink);
+}
+.login-pf-page .kc-recovery-codes-list {
+  border-color: var(--slm-line);
+  border-radius: 8px;
+}
+.login-pf-page #kc-recovery-codes-settings-form #kc-form-options {
+  margin-bottom: 16px;
+}
+.login-pf-page .kc-recovery-codes-list li span,
+.login-pf-page .kc-delete-account-list {
+  color: var(--slm-muted);
+}
+
+/* Narrow screens: picture above the form */
+@media (max-width: 767px) {
+  .login-pf body::before {
+    position: static;
+    display: block;
+    height: 230px;
+  }
+  .login-pf-page {
+    min-height: 0;
+    margin: 0;
+    padding: 32px 22px;
+  }
+  .login-pf-page #kc-locale {
+    top: 12px;
+    right: 12px;
+    padding: 0 12px;
+    border-radius: 8px;
+    background: var(--slm-card);
+  }
+  [dir="rtl"] .login-pf-page #kc-locale {
+    left: 12px;
+  }
+}
+/* Low screens (phone on its side, on-screen keyboard): the form comes first */
+@media (max-width: 767px) and (max-height: 560px) {
+  .login-pf body::before {
+    height: 72px;
+  }
 }
