@@ -39,7 +39,7 @@
 /* Colours */
 :root {
   color-scheme: light dark;
-  --slm-page: #fff;
+  --slm-page: #002d44; /* like the picture, in both modes */
   --slm-card: #fff;
   --slm-soft: #f4f8fa;
   --slm-line: #dce7ec;
@@ -63,7 +63,6 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --slm-page: #0c161d;
     --slm-card: #13222c;
     --slm-soft: #182a35;
     --slm-line: #263b48;
@@ -108,7 +107,7 @@
   --pf-global--palette--black-600: var(--slm-muted);
 }
 
-/* Page: picture on the inline start half, form on the other */
+/* Page: one picture behind everything, its scene in the inline start half; the form is a card in the other half */
 html.login-pf {
   height: 100%;
   background: var(--slm-page);
@@ -123,9 +122,12 @@ html.login-pf {
 .login-pf body::before {
   content: "";
   position: fixed;
-  inset-block: 0;
-  inset-inline: 0 50%;
-  background: #002c42 url("../img/factory.svg") center / cover no-repeat;
+  inset: 0;
+  background: url("../img/factory.svg") left top / 100% 100% no-repeat;
+}
+[dir="rtl"].login-pf body::before,
+.login-pf [dir="rtl"] body::before {
+  transform: scaleX(-1);
 }
 /* Browsers do not pass the reduced motion setting on to images, hence a second file */
 @media (prefers-reduced-motion: reduce) {
@@ -141,6 +143,8 @@ html.login-pf {
   display: flex;
   flex-direction: column;
   align-items: center;
+  /* one shadow around header and form, which together are the card */
+  filter: drop-shadow(0 20px 36px rgb(0 12 20 / .45));
 }
 .login-pf-page::before,
 .login-pf-page::after {
@@ -151,8 +155,9 @@ html.login-pf {
 .login-pf-page .card-pf {
   box-sizing: border-box;
   width: 100%;
-  max-width: 360px;
+  max-width: 424px;
   margin: 0;
+  background: var(--slm-card);
 }
 /* Pages with more content than a few fields */
 [data-page-id="login-login-config-totp"] .login-pf-page > div,
@@ -160,12 +165,13 @@ html.login-pf {
 [data-page-id="login-login-update-profile"] .login-pf-page > div,
 [data-page-id="login-register"] .login-pf-page > div,
 [data-page-id="login-terms"] .login-pf-page > div {
-  max-width: 440px;
+  max-width: 504px;
 }
 
 /* Logo: the name of the realm stays in the document for screen readers */
 .login-pf-page #kc-header {
-  padding: 0;
+  padding: 36px 32px 0;
+  border-radius: 18px 18px 0 0;
   overflow: hidden;
 }
 #kc-header-wrapper {
@@ -180,11 +186,12 @@ html.login-pf {
   background-position-x: right;
 }
 
-/* Form area without the card of the parent */
+/* Form area: the lower part of the card */
 .login-pf-page .card-pf {
-  padding: 0;
+  margin-top: -1px; /* no gap between the two parts at fractional sizes */
+  padding: 1px 32px 36px;
   border: 0;
-  background: none;
+  border-radius: 0 0 18px 18px;
   box-shadow: none;
 }
 .login-pf-page .login-pf-header {
@@ -474,6 +481,9 @@ html.login-pf {
   top: 16px;
   right: 24px;
   width: auto;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--slm-card);
 }
 [dir="rtl"] .login-pf-page #kc-locale {
   right: auto;
@@ -596,24 +606,32 @@ html.login-pf {
   color: var(--slm-muted);
 }
 
-/* Narrow screens: picture above the form */
+/* Narrow screens: picture above the form, fading out behind the card */
 @media (max-width: 767px) {
   .login-pf body::before {
-    position: static;
-    display: block;
-    height: 230px;
+    position: absolute;
+    inset-block-end: auto;
+    height: 340px;
+    /* the cube, in the middle of the scene, 110px below the top */
+    background-size: 200vw 111vw;
+    background-position: 0 calc(110px - 57vw);
+    -webkit-mask-image: linear-gradient(#000 60%, transparent);
+    mask-image: linear-gradient(#000 60%, transparent);
   }
   .login-pf-page {
     min-height: 0;
     margin: 0;
-    padding: 32px 22px;
+    padding: 210px 16px 32px;
+  }
+  .login-pf-page #kc-header {
+    padding: 28px 22px 0;
+  }
+  .login-pf-page .card-pf {
+    padding: 1px 22px 28px;
   }
   .login-pf-page #kc-locale {
     top: 12px;
     right: 12px;
-    padding: 0 12px;
-    border-radius: 8px;
-    background: var(--slm-card);
   }
   [dir="rtl"] .login-pf-page #kc-locale {
     left: 12px;
@@ -622,6 +640,9 @@ html.login-pf {
 /* Low screens (phone on its side, on-screen keyboard): the form comes first */
 @media (max-width: 767px) and (max-height: 560px) {
   .login-pf body::before {
-    height: 72px;
+    height: 160px;
+  }
+  .login-pf-page {
+    padding-top: 56px;
   }
 }
