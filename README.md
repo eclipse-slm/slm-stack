@@ -19,7 +19,7 @@ updated. The images are deployed by the
 | `consul` | `hashicorp/consul` | Entrypoint that adds the SLM root CA from OpenBao to the trust store |
 | `consul-esm` | `hashicorp/consul-esm` | Nothing: pins the version |
 | `docker-socket-proxy` | `tecnativa/docker-socket-proxy` | Nothing: pins the version |
-| `keycloak` | `quay.io/keycloak/keycloak` | Database and path defaults, the `fabos` login theme |
+| `keycloak` | `quay.io/keycloak/keycloak` | Database and path defaults, the `fabos` login theme (styles, images and the font Geist under the SIL Open Font License; pages and texts come from Keycloak) |
 | `mariadb` | `mariadb` | Nothing: pins the version of the SLM databases (LTS series 11.8, Dependabot proposes patch updates only) |
 | `mongo` | `mongo` | Nothing: pins the version |
 | `oauth2-proxy` | `quay.io/oauth2-proxy/oauth2-proxy` | Nothing: pins the version |
