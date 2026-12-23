@@ -49,7 +49,7 @@ services:
     build: ../mongo
 
   oauth2-proxy:
-    image: ${DOCKER_IMAGE_REGISTRY}/oauth2-proxy:${OAUTH2_PROXY_VERSION}
+    image: ${DOCKER_IMAGE_REGISTRY}/oauth2-proxy:${OAUTH2_PROXY_VERSION}${IMAGE_TAG_SUFFIX:-}
     build: ../oauth2-proxy
 
   openbao:
