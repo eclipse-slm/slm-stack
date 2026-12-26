@@ -1,4 +1,4 @@
-FROM openbao/openbao:2.7.3
+FROM openbao/openbao:2.7.4
 
 # OpenBao is the open-source fork of Vault (MPL 2.0, Linux Foundation) with the same API and CLI. The upstream image
 # links vault -> bao, so scripts and health checks that call vault keep working.
